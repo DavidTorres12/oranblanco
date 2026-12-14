@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { trackVideoPlay } from '../../utils/metaPixel'
 import './CartelesHero.css'
 
 const VIDEO_SRC = '/galeria/carteles/nfc-tutorial-web.mp4'
@@ -23,6 +24,7 @@ const MARQUEE_SET = [...BUSINESS_ITEMS, ...BUSINESS_ITEMS, ...BUSINESS_ITEMS]
 export default function CartelesHero() {
   const [isVideoActive, setIsVideoActive] = useState(false)
   const videoRef = useRef(null)
+  const hasTrackedVideoPlayRef = useRef(false)
 
   const handlePlayVideo = () => {
     setIsVideoActive(true)
@@ -35,12 +37,24 @@ export default function CartelesHero() {
     }
   }
 
+  const handleVideoPlay = () => {
+    if (hasTrackedVideoPlayRef.current) return
+    hasTrackedVideoPlayRef.current = true
+    trackVideoPlay({
+      videoTitle: 'Tutorial Carteles Inteligentes NFC y QR',
+      videoFile: 'nfc-tutorial-web.mp4',
+      location: 'carteles_hero',
+      sourcePage: '/carteles-inteligentes',
+    })
+  }
+
   const handleCloseVideo = () => {
     const video = videoRef.current
     if (video) {
       video.pause()
       video.currentTime = 0
     }
+    hasTrackedVideoPlayRef.current = false
     setIsVideoActive(false)
   }
 
@@ -49,6 +63,7 @@ export default function CartelesHero() {
     if (video) {
       video.currentTime = 0
     }
+    hasTrackedVideoPlayRef.current = false
     setIsVideoActive(false)
   }
 
@@ -92,6 +107,7 @@ export default function CartelesHero() {
               aria-label="Video demostrativo de cómo funcionan los carteles inteligentes con NFC y QR"
               aria-hidden={!isVideoActive}
               tabIndex={isVideoActive ? 0 : -1}
+              onPlay={handleVideoPlay}
               onEnded={handleVideoEnded}
             >
               <source src={VIDEO_SRC} type="video/mp4" />

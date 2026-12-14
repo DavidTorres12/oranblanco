@@ -1,11 +1,23 @@
 import { Link, useLocation } from 'react-router-dom'
 import { CONTACT_INFO, getWhatsAppUrl } from '../../config/contact'
+import { trackContact } from '../../utils/metaPixel'
 import './Footer.css'
 
 function Footer() {
   const location = useLocation()
   const currentYear = new Date().getFullYear()
   const whatsappUrl = getWhatsAppUrl()
+
+  const handleWhatsAppClick = () => {
+    if (location.pathname !== '/carteles-inteligentes') return
+    trackContact({
+      contentName: 'Consulta general',
+      contentCategory: 'consulta_general',
+      contentType: 'inquiry',
+      buttonLocation: 'footer_whatsapp',
+      sourcePage: '/carteles-inteligentes',
+    })
+  }
 
   // Menú de navegación unificado en el footer: Inicio, Proyectos, Carteles inteligentes
   const links = [
@@ -95,6 +107,7 @@ function Footer() {
               rel="noopener noreferrer"
               aria-label="WhatsApp (abre en nueva pestaña)"
               title="WhatsApp"
+              onClick={handleWhatsAppClick}
             >
               <svg
                 className="footer__social-icon"

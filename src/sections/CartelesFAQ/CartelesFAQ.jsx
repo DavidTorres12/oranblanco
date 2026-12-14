@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { CONTACT_INFO } from '../../config/contact'
+import { trackContact } from '../../utils/metaPixel'
 import './CartelesFAQ.css'
 
 const FAQS_CARTELES = [
@@ -86,6 +87,16 @@ export default function CartelesFAQ() {
   const whatsappUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
     'Hola, tengo una duda sobre los carteles inteligentes de Orán Soluciones.'
   )}`
+
+  const handleFaqContactClick = () => {
+    trackContact({
+      contentName: 'Consulta general',
+      contentCategory: 'consulta_general',
+      contentType: 'inquiry',
+      buttonLocation: 'faq_footer_box',
+      sourcePage: '/carteles-inteligentes',
+    })
+  }
 
   const renderFaqItem = (faq, index) => {
     const isOpen = openIndex === index
@@ -186,6 +197,7 @@ export default function CartelesFAQ() {
             rel="noopener noreferrer"
             className="carteles-faq__footer-btn"
             aria-label="Consultar dudas por WhatsApp"
+            onClick={handleFaqContactClick}
           >
             <WhatsAppIcon />
             <span>Consultar por WhatsApp</span>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getComboWhatsAppUrl } from '../../config/contact'
+import { trackContact } from '../../utils/metaPixel'
 import './CartelesCombos.css'
 
 export default function CartelesCombos() {
@@ -26,6 +27,19 @@ export default function CartelesCombos() {
 
   const whatsappUrlX2 = getComboWhatsAppUrl('x2')
   const whatsappUrlX3 = getComboWhatsAppUrl('x3')
+
+  const handleComboContactClick = (comboId, comboName, price) => {
+    trackContact({
+      contentName: comboName,
+      contentCategory: 'combo',
+      contentIds: [comboId],
+      contentType: 'product_group',
+      value: price,
+      currency: 'ARS',
+      buttonLocation: 'combos_section',
+      sourcePage: '/carteles-inteligentes',
+    })
+  }
 
   return (
     <section
@@ -82,6 +96,7 @@ export default function CartelesCombos() {
                 rel="noopener noreferrer"
                 className="carteles-combos__btn"
                 aria-label="Armar mi combo x2 por WhatsApp por $45.000 ARS"
+                onClick={() => handleComboContactClick('combo-x2', 'Combo x2', 45000)}
               >
                 <WhatsAppIcon />
                 <span>Armar mi combo x2</span>
@@ -125,6 +140,7 @@ export default function CartelesCombos() {
                 rel="noopener noreferrer"
                 className="carteles-combos__btn"
                 aria-label="Armar mi combo x3 por WhatsApp por $65.000 ARS"
+                onClick={() => handleComboContactClick('combo-x3', 'Combo x3', 65000)}
               >
                 <WhatsAppIcon />
                 <span>Armar mi combo x3</span>

@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { CARTELES_MODELOS } from '../../data/cartelesModelos'
 import { getModelWhatsAppUrl } from '../../config/contact'
+import { trackContact } from '../../utils/metaPixel'
 import './CartelesModelos.css'
 
 export default function CartelesModelos() {
@@ -106,6 +107,20 @@ export default function CartelesModelos() {
 
   const modalModelo = modalIndex !== null ? CARTELES_MODELOS[modalIndex] : null
 
+  const handleModelContactClick = (modelo, buttonLocation) => {
+    const numericPrice = Number(String(modelo.price).replace(/[^\d]/g, '')) || undefined
+    trackContact({
+      contentName: modelo.name,
+      contentCategory: 'cartel_individual',
+      contentIds: [modelo.id],
+      contentType: 'product',
+      value: numericPrice,
+      currency: modelo.currency || 'ARS',
+      buttonLocation,
+      sourcePage: '/carteles-inteligentes',
+    })
+  }
+
   return (
     <section
       id="modelos"
@@ -195,6 +210,7 @@ export default function CartelesModelos() {
                     rel="noopener noreferrer"
                     className="carteles-modelos__card-btn"
                     aria-label={`Consultar por el cartel de ${modelo.name} por WhatsApp`}
+                    onClick={() => handleModelContactClick(modelo, 'modelos_card')}
                   >
                     <WhatsAppIcon />
                     <span>Lo quiero</span>
@@ -355,6 +371,7 @@ export default function CartelesModelos() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="carteles-modal__cta-btn"
+                onClick={() => handleModelContactClick(modalModelo, 'modelos_modal')}
               >
                 <WhatsAppIcon />
                 <span>Lo quiero</span>
