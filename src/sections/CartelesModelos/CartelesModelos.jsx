@@ -459,15 +459,14 @@ function PlatformIcon({ type }) {
           </svg>
         </div>
       )
-    case 'wifi':
+    case 'web':
       return (
-        <div className="carteles-modelos__icon-badge carteles-modelos__icon-badge--wifi" aria-hidden="true">
+        <div className="carteles-modelos__icon-badge carteles-modelos__icon-badge--web" aria-hidden="true">
           <svg viewBox="0 0 24 24" className="carteles-modelos__platform-svg">
             <rect width="24" height="24" rx="6" fill="#0284c7" />
-            <path
-              d="M12 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm-4.2-4.2a6 6 0 018.4 0l1.4-1.4a8 8 0 00-11.2 0l1.4 1.4zm-2.8-2.8a10 10 0 0114 0l1.4-1.4a12 12 0 00-16.8 0l1.4 1.4z"
-              fill="#ffffff"
-            />
+            <circle cx="12" cy="12" r="6.5" fill="none" stroke="#ffffff" strokeWidth="1.6" />
+            <ellipse cx="12" cy="12" rx="3" ry="6.5" fill="none" stroke="#ffffff" strokeWidth="1.4" />
+            <line x1="5.5" y1="12" x2="18.5" y2="12" stroke="#ffffff" strokeWidth="1.4" />
           </svg>
         </div>
       )

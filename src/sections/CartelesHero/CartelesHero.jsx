@@ -1,4 +1,8 @@
+import { useRef, useState } from 'react'
 import './CartelesHero.css'
+
+const VIDEO_SRC = '/galeria/carteles/nfc-tutorial-web.mp4'
+const VIDEO_POSTER = '/galeria/carteles/carteles-nfc.webp'
 
 const BUSINESS_ITEMS = [
   'Restaurantes',
@@ -17,6 +21,37 @@ const BUSINESS_ITEMS = [
 const MARQUEE_SET = [...BUSINESS_ITEMS, ...BUSINESS_ITEMS, ...BUSINESS_ITEMS]
 
 export default function CartelesHero() {
+  const [isVideoActive, setIsVideoActive] = useState(false)
+  const videoRef = useRef(null)
+
+  const handlePlayVideo = () => {
+    setIsVideoActive(true)
+    const video = videoRef.current
+    if (!video) return
+
+    const playPromise = video.play()
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {})
+    }
+  }
+
+  const handleCloseVideo = () => {
+    const video = videoRef.current
+    if (video) {
+      video.pause()
+      video.currentTime = 0
+    }
+    setIsVideoActive(false)
+  }
+
+  const handleVideoEnded = () => {
+    const video = videoRef.current
+    if (video) {
+      video.currentTime = 0
+    }
+    setIsVideoActive(false)
+  }
+
   return (
     <section
       id="inicio"
@@ -35,45 +70,88 @@ export default function CartelesHero() {
           </h1>
 
           <p className="carteles-hero__subtitle">
-            Facilitá reseñas, seguidores, consultas y acceso al Wi‑Fi con carteles
+            Facilitá reseñas, seguidores, consultas y visitas a tu página web con carteles
             configurados y listos para usar.
           </p>
         </div>
 
-        {/* Bloque Visual: Video con imagen de portada interactiva */}
+        {/* Bloque Visual: Video con imagen de portada interactiva y preload="none" */}
         <div className="carteles-hero__media">
           <div
-            className="carteles-hero__media-wrapper carteles-hero__media-wrapper--video"
-            role="button"
-            tabIndex={0}
-            aria-label="Reproducir video demostrativo de carteles inteligentes"
+            className={`carteles-hero__media-wrapper carteles-hero__media-wrapper--video${
+              isVideoActive ? ' carteles-hero__media-wrapper--playing' : ''
+            }`}
           >
-            <img
-              src="/galeria/carteles/carteles-nfc.webp"
-              alt="Carteles inteligentes con NFC y QR para Google, Instagram, TikTok, WhatsApp y Wi-Fi"
-              className="carteles-hero__image"
-              width="1280"
-              height="720"
-              decoding="async"
-              fetchPriority="high"
-            />
+            <video
+              ref={videoRef}
+              className="carteles-hero__video"
+              preload="none"
+              poster={VIDEO_POSTER}
+              controls={isVideoActive}
+              playsInline
+              aria-label="Video demostrativo de cómo funcionan los carteles inteligentes con NFC y QR"
+              aria-hidden={!isVideoActive}
+              tabIndex={isVideoActive ? 0 : -1}
+              onEnded={handleVideoEnded}
+            >
+              <source src={VIDEO_SRC} type="video/mp4" />
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
 
-            {/* Capa de video con botón de play y texto como en la referencia */}
-            <div className="carteles-hero__video-overlay" aria-hidden="true">
-              <div className="carteles-hero__play-btn">
+            {isVideoActive ? (
+              <button
+                type="button"
+                className="carteles-hero__video-close"
+                onClick={handleCloseVideo}
+                aria-label="Cerrar video y volver a la imagen de portada"
+              >
                 <svg
-                  className="carteles-hero__play-icon"
                   viewBox="0 0 24 24"
-                  fill="currentColor"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  <path d="M8 5v14l11-7z" />
+                  <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
-              </div>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="carteles-hero__poster-trigger"
+                onClick={handlePlayVideo}
+                aria-label="Reproducir video demostrativo de carteles inteligentes"
+              >
+                <img
+                  src={VIDEO_POSTER}
+                  alt="Carteles inteligentes con NFC y QR para Google, Instagram, TikTok y WhatsApp"
+                  className="carteles-hero__image"
+                  width="1280"
+                  height="720"
+                  decoding="async"
+                  fetchPriority="high"
+                />
 
-              <span className="carteles-hero__video-caption">
-                Mirá cómo funciona
-              </span>
-            </div>
+                {/* Capa de video con botón de play y texto como en la referencia */}
+                <span className="carteles-hero__video-overlay" aria-hidden="true">
+                  <span className="carteles-hero__play-btn">
+                    <svg
+                      className="carteles-hero__play-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+
+                  <span className="carteles-hero__video-caption">
+                    Mirá cómo funciona
+                  </span>
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </div>

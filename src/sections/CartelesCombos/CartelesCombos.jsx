@@ -53,13 +53,13 @@ export default function CartelesCombos() {
             {/* Imagen principal */}
             <div className="carteles-combos__media">
               <img
-                src="/galeria/carteles/combox2.png"
+                src="/galeria/carteles/combox2.webp"
                 alt="Combo x2 de carteles inteligentes: Google e Instagram con tecnología NFC y QR"
                 className="carteles-combos__media-img"
                 loading="lazy"
                 decoding="async"
-                width="1672"
-                height="941"
+                width="1280"
+                height="720"
               />
             </div>
 
@@ -95,13 +95,13 @@ export default function CartelesCombos() {
             {/* Imagen principal */}
             <div className="carteles-combos__media">
               <img
-                src="/galeria/carteles/combox3.png"
+                src="/galeria/carteles/combox3.webp"
                 alt="Combo x3 de carteles inteligentes: Google, Instagram y WhatsApp con tecnología NFC y QR"
                 className="carteles-combos__media-img"
                 loading="lazy"
                 decoding="async"
-                width="1672"
-                height="941"
+                width="1280"
+                height="720"
               />
             </div>
 
@@ -136,7 +136,7 @@ export default function CartelesCombos() {
 
         {/* Nota explicativa inferior */}
         <p className="carteles-combos__footer-note">
-          Podés elegir entre Google, Instagram, TikTok, WhatsApp y Wi‑Fi. También podés repetir modelos.
+          Podés elegir entre Google, Instagram, TikTok, WhatsApp y Página Web. También podés repetir modelos.
         </p>
       </div>
     </section>

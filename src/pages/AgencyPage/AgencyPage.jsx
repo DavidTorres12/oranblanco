@@ -18,6 +18,10 @@ export default function AgencyPage() {
         'Orán Soluciones — diseño y desarrollo de software en Orán, Salta. Creamos sitios web, landing pages, sistemas a medida y soluciones digitales de alto impacto.',
       )
     }
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) {
+      canonical.setAttribute('href', 'https://oransoluciones.com/')
+    }
   }, [])
 
   return (

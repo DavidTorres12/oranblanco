@@ -27,7 +27,7 @@ const projects = [
     description:
       'Creamos una landing page y una campaña publicitaria para ayudarla a dar a conocer su servicio de informes socioambientales y generar nuevas consultas.',
     href: 'https://lucianaguaimas.online',
-    image: '/galeria/lic.luciana.png',
+    image: '/galeria/lic.luciana.webp',
     imageAlt: 'Mockup de la landing page de Lic. Luciana Guaimas',
   },
   {

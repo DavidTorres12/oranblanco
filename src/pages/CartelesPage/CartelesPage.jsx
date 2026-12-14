@@ -16,8 +16,12 @@ export default function CartelesPage() {
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        'Carteles inteligentes con tecnología NFC y código QR para comercios y emprendimientos de Orán. Conectá a tus clientes con tus reseñas de Google, Instagram, TikTok, WhatsApp o Wi-Fi al instante.',
+        'Carteles inteligentes con tecnología NFC y código QR para comercios y emprendimientos de Orán. Conectá a tus clientes con tus reseñas de Google, Instagram, TikTok, WhatsApp o tu página web al instante.',
       )
+    }
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) {
+      canonical.setAttribute('href', 'https://oransoluciones.com/carteles-inteligentes')
     }
   }, [])
 

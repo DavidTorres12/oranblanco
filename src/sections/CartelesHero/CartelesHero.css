@@ -171,7 +171,7 @@
   aspect-ratio: 16 / 9;
   border-radius: clamp(1rem, 2.5vw, 1.85rem);
   overflow: hidden;
-  cursor: pointer;
+  background: radial-gradient(circle at 50% 45%, #07192d 0%, #020913 100%);
   /* Halo en móvil reducido aprox. un 35% para máxima limpieza */
   box-shadow:
     0 0 28px 4px rgba(2, 132, 199, 0.16),
@@ -185,6 +185,83 @@
     0 16px 36px -10px rgba(15, 23, 42, 0.28);
 }
 
+.carteles-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: radial-gradient(circle at 50% 45%, #07192d 0%, #020913 100%);
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.carteles-hero__poster-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  display: block;
+  cursor: pointer;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.carteles-hero__poster-trigger:focus-visible {
+  outline: 3px solid var(--color-cyan, #0284c7);
+  outline-offset: -3px;
+}
+
+.carteles-hero__video-close {
+  position: absolute;
+  top: clamp(0.6rem, 1.5vw, 0.9rem);
+  right: clamp(0.6rem, 1.5vw, 0.9rem);
+  z-index: 3;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(2, 12, 26, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.carteles-hero__video-close svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.carteles-hero__video-close:hover {
+  background: rgba(2, 132, 199, 0.88);
+  border-color: rgba(255, 255, 255, 0.65);
+  transform: scale(1.06);
+}
+
+.carteles-hero__video-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 47.99rem) {
+  .carteles-hero__media-wrapper--playing {
+    aspect-ratio: 9 / 16;
+    width: min(100%, 21rem);
+    max-height: min(68svh, 34rem);
+    margin-inline: auto;
+  }
+}
+
 .carteles-hero__image {
   width: 100%;
   height: 100%;
@@ -194,7 +271,7 @@
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.carteles-hero__media-wrapper:hover .carteles-hero__image {
+.carteles-hero__poster-trigger:hover .carteles-hero__image {
   transform: scale(1.018);
 }
 
@@ -232,7 +309,8 @@
   margin-left: 2.5px; /* Ajuste óptico del centro del triángulo */
 }
 
-.carteles-hero__media-wrapper:hover .carteles-hero__play-btn {
+.carteles-hero__poster-trigger:hover .carteles-hero__play-btn,
+.carteles-hero__poster-trigger:focus-visible .carteles-hero__play-btn {
   transform: scale(1.08);
   background: #ffffff;
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);

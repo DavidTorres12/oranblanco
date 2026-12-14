@@ -25,7 +25,7 @@ const FAQS_CARTELES = [
     id: '04',
     question: '¿A dónde puede dirigir el cartel?',
     answer:
-      'Podés elegir entre reseñas de Google, Instagram, TikTok, WhatsApp o el acceso a tu red Wi‑Fi, según el modelo seleccionado.',
+      'Podés elegir entre reseñas de Google, Instagram, TikTok, WhatsApp o tu página web, según el modelo seleccionado.',
   },
   {
     id: '05',
@@ -49,7 +49,7 @@ const FAQS_CARTELES = [
     id: '08',
     question: '¿Cómo funcionan los combos?',
     answer:
-      'Podés elegir libremente dos o tres carteles entre Google, Instagram, TikTok, WhatsApp y Wi‑Fi. También podés repetir modelos si necesitás colocarlos en diferentes sectores de tu negocio.',
+      'Podés elegir libremente dos o tres carteles entre Google, Instagram, TikTok, WhatsApp y Página Web. También podés repetir modelos si necesitás colocarlos en diferentes sectores de tu negocio.',
   },
 ]
 
